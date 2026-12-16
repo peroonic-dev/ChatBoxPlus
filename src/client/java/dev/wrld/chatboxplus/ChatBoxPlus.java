@@ -233,7 +233,7 @@ public final class ChatBoxPlus {
 	private static final Pattern GIF_URL = Pattern.compile(
 		"(?i)\\b(https?://(?:(?:media\\d*\\.|i\\.)?giphy\\.com/[^\\s]+|(?:media\\.|c\\.)?tenor\\.com/[^\\s]+|(?:i\\.imgur\\.com|cdn\\.discordapp\\.com|media\\.discordapp\\.net)/[^\\s]+\\.gif(?:\\?[^\\s]*)?))");
 	private static final Pattern GIPHY_FALLBACK = Pattern.compile(
-		"https://media\\d*\\.giphy\\.com/media/(?:v1\\.[^\"'\\\\\\s<>]+/)?([A-Za-z0-9]+)/giphy\\.gif");
+		"media\\d*\\.giphy\\.com/media/(?:v1\\.[^\"'\\\\\\s<>]+/)?([A-Za-z0-9]{8,24})/");
 
 	private static final ExecutorService POOL = Executors.newFixedThreadPool(2, r -> {
 		Thread t = new Thread(r, "chatboxplus-net");

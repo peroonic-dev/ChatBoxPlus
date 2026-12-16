@@ -430,18 +430,17 @@ public abstract class ChatBarPlusMixin extends Screen {
 		}
 	}
 
-	@Override
-	public boolean mouseScrolled(double mx, double my, double sx, double sy) {
+	@Inject(method = "mouseScrolled", at = @At("HEAD"), cancellable = true)
+	private void chatboxplus$onScroll(double mx, double my, double sx, double sy, CallbackInfoReturnable<Boolean> cir) {
 		if (chatboxplus$popup == 2) {
 			int[] b = chatboxplus$popupBounds();
 			if (mx >= b[0] && mx < b[0] + b[2] && my >= b[1] && my < b[1] + b[3]) {
 				int totalRows = (ChatBoxPlus.gifResults().size() + 2) / 3;
 				int maxScroll = Math.max(0, totalRows - 3);
 				chatboxplus$gifScroll = Math.max(0, Math.min(maxScroll, chatboxplus$gifScroll - (int) Math.signum(sy)));
-				return true;
+				cir.setReturnValue(true);
 			}
 		}
-		return super.mouseScrolled(mx, my, sx, sy);
 	}
 
 	@Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
