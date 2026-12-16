@@ -1,5 +1,6 @@
 package dev.wrld.chatboxplus.mixin;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import dev.wrld.chatboxplus.ChatBoxPlus;
 import dev.wrld.chatboxplus.ChatBoxPlusConfig;
 import dev.wrld.chatboxplus.GifDecoder;
@@ -316,7 +317,7 @@ public abstract class ChatBarPlusMixin extends Screen {
 
 	@Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
 	private void chatboxplus$onClick(MouseButtonEvent event, boolean doubled, CallbackInfoReturnable<Boolean> cir) {
-		if (event.button() != 0) return;
+		if (event.button() != InputConstants.MOUSE_BUTTON_LEFT) return;
 		double mx = event.x(), my = event.y();
 
 		boolean showEmoji = ChatBoxPlusConfig.get().showEmojiButton;
@@ -447,16 +448,16 @@ public abstract class ChatBarPlusMixin extends Screen {
 	private void chatboxplus$onKey(KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
 		if (chatboxplus$popup == 0) return;
 		int key = event.key();
-		if (key == 256) {
+		if (key == InputConstants.KEY_ESCAPE) {
 			chatboxplus$popup = 0;
 			cir.setReturnValue(true);
-		} else if ((key == 257 || key == 335) && chatboxplus$popup == 2) {
+		} else if ((key == InputConstants.KEY_RETURN || key == InputConstants.KEY_NUMPADENTER) && chatboxplus$popup == 2) {
 			chatboxplus$gifTyped = chatboxplus$search;
 			chatboxplus$gifScroll = 0;
 			String q = chatboxplus$search.isEmpty() ? ChatBoxPlus.GIF_CATEGORIES[chatboxplus$gifCat][1] : chatboxplus$search;
 			ChatBoxPlus.requestGifs(q);
 			cir.setReturnValue(true);
-		} else if (key == 259 && !chatboxplus$search.isEmpty()) {
+		} else if (key == InputConstants.KEY_BACKSPACE && !chatboxplus$search.isEmpty()) {
 			chatboxplus$search = chatboxplus$search.substring(0, chatboxplus$search.length() - 1);
 			chatboxplus$gifSearchAt = System.currentTimeMillis();
 			cir.setReturnValue(true);
