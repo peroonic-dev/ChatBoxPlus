@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "dev.wrld.chatboxplus.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"ChatBarPlusMixin",
+		"ChatInlineGifMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

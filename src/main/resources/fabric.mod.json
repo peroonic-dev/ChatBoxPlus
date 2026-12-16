@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "chatboxplus",
+	"version": "${version}",
+	"name": "ChatBox+",
+	"icon": "assets/chatboxplus/icon.png",
+	"description": "Adds a Vanilla-compatible Emoji & Symbol picker and a GIF gallery directly to your Minecraft chat bar — plus optional inline chat GIFs.",
+	"authors": ["peroonic", "WRLD Client"],
+	"contact": {
+		"homepage": "https://wrldclient.roonicstudios.de"
+	},
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["dev.wrld.chatboxplus.ChatBoxPlusMod"],
+		"modmenu": ["dev.wrld.chatboxplus.ModMenuEntry"]
+	},
+	"mixins": [
+		{ "config": "chatboxplus.client.mixins.json", "environment": "client" }
+	],
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "${mc_range}",
+		"java": ">=25"
+	}
+}
