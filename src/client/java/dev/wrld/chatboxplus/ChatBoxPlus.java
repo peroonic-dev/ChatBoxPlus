@@ -28,7 +28,7 @@ public final class ChatBoxPlus {
 	public record SymbolEntry(String glyph, String name, String keywords, int category) {}
 
 	public static final String[] CATEGORIES = {
-		"Favorites", "Faces", "Hearts", "Gaming"
+		"Favorites", "Faces", "Hearts", "Gaming", "Symbols", "Arrows"
 	};
 
 	public static final String[][] GIF_CATEGORIES = {
@@ -42,46 +42,169 @@ public final class ChatBoxPlus {
 		{"GG", "gg win"}
 	};
 
-	// Curated vanilla-safe symbols (clean, compact list)
+	// Full vanilla-safe emoji & symbol library
 	public static final List<SymbolEntry> SYMBOLS = List.of(
-		new SymbolEntry("☺", "Smile", "smile happy face", 1),
+		new SymbolEntry("☺", "Smile", "smile happy face grin", 1),
 		new SymbolEntry("☻", "Smile Filled", "smile happy face", 1),
 		new SymbolEntry("☹", "Sad", "sad frown face", 1),
 		new SymbolEntry("ツ", "Shrug", "shrug tsu smile", 1),
-		new SymbolEntry("✌", "Peace", "peace victory hand", 1),
+		new SymbolEntry("ッ", "Small Smile", "smile katakana", 1),
+		new SymbolEntry("シ", "Happy", "happy shi face", 1),
+		new SymbolEntry("Ü", "Grin", "grin happy face", 1),
+		new SymbolEntry("ت", "Cute Smile", "cute smile face", 1),
+		new SymbolEntry("ಠ", "Disapproval", "stare look", 1),
+		new SymbolEntry("ฅ", "Cat Paw", "cat paw cute", 1),
+		new SymbolEntry("ω", "Cat Mouth", "cat uwu owo", 1),
+		new SymbolEntry("◕", "Big Eye", "eye cute face", 1),
+		new SymbolEntry("◔", "Side Eye", "eye look", 1),
+		new SymbolEntry("☉", "Wide Eye", "eye sun", 1),
+		new SymbolEntry("°", "Blush", "degree blush", 1),
+		new SymbolEntry("¯", "Shrug Arm", "shrug", 1),
 		new SymbolEntry("☃", "Snowman", "winter snow snowman", 1),
-		new SymbolEntry("★", "Star", "star favorite", 1),
-		new SymbolEntry("✦", "Sparkle", "star sparkle", 1),
+		new SymbolEntry("⛄", "Snowman 2", "winter snow", 1),
+		new SymbolEntry("✌", "Peace Hand", "peace victory hand", 1),
+		new SymbolEntry("✍", "Writing", "write pen hand", 1),
+		new SymbolEntry("☝", "Point Up", "point up hand", 1),
+		new SymbolEntry("☞", "Point Right", "point right hand", 1),
+		new SymbolEntry("☜", "Point Left", "point left hand", 1),
+		new SymbolEntry("☟", "Point Down", "point down hand", 1),
 
 		new SymbolEntry("❤", "Heart", "heart love red", 2),
-		new SymbolEntry("♥", "Heart Solid", "heart love", 2),
-		new SymbolEntry("♡", "Heart Outline", "heart love", 2),
+		new SymbolEntry("♥", "Heart Solid", "heart love card", 2),
+		new SymbolEntry("♡", "Heart Outline", "heart love empty", 2),
+		new SymbolEntry("❥", "Heart Tilted", "heart love", 2),
+		new SymbolEntry("❣", "Heart Exclaim", "heart love bang", 2),
+		new SymbolEntry("ღ", "Fancy Heart", "heart love cute", 2),
+		new SymbolEntry("დ", "Swirl Heart", "heart love", 2),
 		new SymbolEntry("✿", "Flower", "flower nature", 2),
+		new SymbolEntry("❀", "Blossom", "flower nature", 2),
+		new SymbolEntry("❁", "Star Flower", "flower star", 2),
+		new SymbolEntry("✾", "Petal", "flower", 2),
+		new SymbolEntry("❃", "Snowflower", "flower snow", 2),
+		new SymbolEntry("☘", "Clover", "luck clover leaf", 2),
 		new SymbolEntry("♫", "Music", "music note song", 2),
-		new SymbolEntry("♪", "Note", "music note", 2),
+		new SymbolEntry("♪", "Note", "music note song", 2),
+		new SymbolEntry("♬", "Notes", "music note song", 2),
+		new SymbolEntry("♩", "Quarter Note", "music note", 2),
+		new SymbolEntry("♭", "Flat", "music flat", 2),
+		new SymbolEntry("♯", "Sharp", "music sharp", 2),
 		new SymbolEntry("☀", "Sun", "sun day weather", 2),
+		new SymbolEntry("☁", "Cloud", "cloud weather", 2),
+		new SymbolEntry("☂", "Umbrella", "rain umbrella", 2),
 		new SymbolEntry("❄", "Snowflake", "snow ice winter", 2),
+		new SymbolEntry("☾", "Moon Left", "moon night", 2),
+		new SymbolEntry("☽", "Moon Right", "moon night", 2),
+		new SymbolEntry("☄", "Comet", "comet meteor", 2),
 
-		new SymbolEntry("⚔", "Swords", "sword pvp fight", 3),
+		new SymbolEntry("⚔", "Swords", "sword pvp fight battle", 3),
 		new SymbolEntry("⛏", "Pickaxe", "pickaxe mine minecraft", 3),
+		new SymbolEntry("⚒", "Tools", "hammer craft build", 3),
 		new SymbolEntry("☠", "Skull", "skull kill death", 3),
 		new SymbolEntry("⚡", "Lightning", "lightning speed fast", 3),
 		new SymbolEntry("♛", "Crown", "crown king win", 3),
+		new SymbolEntry("♕", "Crown Outline", "crown queen", 3),
+		new SymbolEntry("♚", "King", "king chess", 3),
+		new SymbolEntry("♔", "King Outline", "king chess", 3),
+		new SymbolEntry("♜", "Rook", "rook tower chess", 3),
+		new SymbolEntry("♞", "Knight", "knight horse chess", 3),
 		new SymbolEntry("⚠", "Warning", "warning alert", 3),
-		new SymbolEntry("✔", "Check", "check ok yes done", 3),
-		new SymbolEntry("✖", "Cross", "cross x no close", 3),
-		new SymbolEntry("→", "Arrow Right", "arrow right", 3),
-		new SymbolEntry("←", "Arrow Left", "arrow left", 3),
-		new SymbolEntry("↑", "Arrow Up", "arrow up", 3),
-		new SymbolEntry("↓", "Arrow Down", "arrow down", 3),
-		new SymbolEntry("▶", "Play", "play triangle", 3),
-		new SymbolEntry("∞", "Infinity", "infinity forever", 3),
+		new SymbolEntry("☢", "Radioactive", "toxic danger", 3),
+		new SymbolEntry("☣", "Biohazard", "biohazard toxic", 3),
+		new SymbolEntry("⚓", "Anchor", "anchor pirate sea", 3),
+		new SymbolEntry("⚙", "Gear", "gear settings tech", 3),
+		new SymbolEntry("⚖", "Scale", "balance justice", 3),
+		new SymbolEntry("⚗", "Potion", "potion brew alchemy", 3),
+		new SymbolEntry("♠", "Spade", "spade card", 3),
+		new SymbolEntry("♣", "Club", "club card", 3),
 		new SymbolEntry("♦", "Diamond", "diamond card", 3),
-		new SymbolEntry("✪", "Badge Star", "star badge rank", 3)
+		new SymbolEntry("⚀", "Dice 1", "dice roll game", 3),
+		new SymbolEntry("⚂", "Dice 3", "dice roll game", 3),
+		new SymbolEntry("⚅", "Dice 6", "dice roll win", 3),
+		new SymbolEntry("✪", "Badge Star", "star badge rank", 3),
+		new SymbolEntry("✴", "Spark", "spark boom star", 3),
+		new SymbolEntry("☮", "Peace", "peace", 3),
+		new SymbolEntry("☯", "Yin Yang", "yinyang balance", 3),
+
+		new SymbolEntry("★", "Star", "star favorite", 4),
+		new SymbolEntry("☆", "Star Outline", "star empty", 4),
+		new SymbolEntry("✦", "Sparkle", "star sparkle", 4),
+		new SymbolEntry("✧", "Sparkle Outline", "star sparkle", 4),
+		new SymbolEntry("✩", "Star Light", "star", 4),
+		new SymbolEntry("✫", "Star Bold", "star", 4),
+		new SymbolEntry("✬", "Star Center", "star", 4),
+		new SymbolEntry("✭", "Star Shadow", "star", 4),
+		new SymbolEntry("✮", "Star Heavy", "star", 4),
+		new SymbolEntry("✯", "Pinwheel Star", "star", 4),
+		new SymbolEntry("✔", "Check", "check ok yes done", 4),
+		new SymbolEntry("✓", "Check Thin", "check ok yes", 4),
+		new SymbolEntry("✖", "Cross", "cross x no close", 4),
+		new SymbolEntry("✘", "Cross Thin", "cross x no", 4),
+		new SymbolEntry("✚", "Plus", "plus heal medic", 4),
+		new SymbolEntry("•", "Bullet", "dot bullet", 4),
+		new SymbolEntry("◦", "Hollow Dot", "dot circle", 4),
+		new SymbolEntry("❖", "Diamond Deco", "diamond ornament", 4),
+		new SymbolEntry("◆", "Diamond Solid", "diamond", 4),
+		new SymbolEntry("◇", "Diamond Empty", "diamond", 4),
+		new SymbolEntry("■", "Square", "square block", 4),
+		new SymbolEntry("□", "Square Empty", "square block", 4),
+		new SymbolEntry("●", "Circle", "circle dot", 4),
+		new SymbolEntry("○", "Circle Empty", "circle ring", 4),
+		new SymbolEntry("∞", "Infinity", "infinity forever", 4),
+		new SymbolEntry("™", "Trademark", "tm brand", 4),
+		new SymbolEntry("©", "Copyright", "copyright c", 4),
+		new SymbolEntry("®", "Registered", "registered r", 4),
+		new SymbolEntry("±", "Plus-Minus", "plus minus math", 4),
+		new SymbolEntry("×", "Multiply", "multiply x", 4),
+		new SymbolEntry("÷", "Divide", "divide math", 4),
+		new SymbolEntry("≠", "Not Equal", "not equal math", 4),
+		new SymbolEntry("≈", "Approx", "approx math", 4),
+		new SymbolEntry("€", "Euro", "euro money", 4),
+		new SymbolEntry("£", "Pound", "pound money", 4),
+		new SymbolEntry("¥", "Yen", "yen money", 4),
+		new SymbolEntry("«", "Quote Left", "quote left", 4),
+		new SymbolEntry("»", "Quote Right", "quote right", 4),
+		new SymbolEntry("※", "Note", "note reference", 4),
+		new SymbolEntry("§", "Section", "section color", 4),
+		new SymbolEntry("†", "Dagger", "dagger cross", 4),
+		new SymbolEntry("‡", "Double Dagger", "dagger cross", 4),
+
+		new SymbolEntry("➤", "Arrow Right", "arrow right", 5),
+		new SymbolEntry("➜", "Arrow Bold", "arrow right", 5),
+		new SymbolEntry("➔", "Arrow Wide", "arrow right", 5),
+		new SymbolEntry("➝", "Arrow Triangle", "arrow right", 5),
+		new SymbolEntry("→", "Right", "arrow right", 5),
+		new SymbolEntry("←", "Left", "arrow left", 5),
+		new SymbolEntry("↑", "Up", "arrow up", 5),
+		new SymbolEntry("↓", "Down", "arrow down", 5),
+		new SymbolEntry("↔", "Left-Right", "arrow both", 5),
+		new SymbolEntry("↕", "Up-Down", "arrow both", 5),
+		new SymbolEntry("⇒", "Double Right", "arrow double", 5),
+		new SymbolEntry("⇐", "Double Left", "arrow double", 5),
+		new SymbolEntry("⇑", "Double Up", "arrow double", 5),
+		new SymbolEntry("⇓", "Double Down", "arrow double", 5),
+		new SymbolEntry("↗", "Up-Right", "arrow diag", 5),
+		new SymbolEntry("↘", "Down-Right", "arrow diag", 5),
+		new SymbolEntry("↙", "Down-Left", "arrow diag", 5),
+		new SymbolEntry("↖", "Up-Left", "arrow diag", 5),
+		new SymbolEntry("↩", "Return", "arrow return back", 5),
+		new SymbolEntry("↪", "Forward", "arrow forward", 5),
+		new SymbolEntry("↻", "Refresh", "arrow reload loop", 5),
+		new SymbolEntry("↺", "Undo", "arrow undo", 5),
+		new SymbolEntry("⇄", "Swap", "arrow swap trade", 5),
+		new SymbolEntry("▶", "Play", "play triangle right", 5),
+		new SymbolEntry("◀", "Back", "triangle left", 5),
+		new SymbolEntry("▲", "Up Tri", "triangle up", 5),
+		new SymbolEntry("▼", "Down Tri", "triangle down", 5),
+		new SymbolEntry("『", "Bracket L", "bracket deco", 5),
+		new SymbolEntry("』", "Bracket R", "bracket deco", 5),
+		new SymbolEntry("【", "Bold Bracket L", "bracket deco", 5),
+		new SymbolEntry("】", "Bold Bracket R", "bracket deco", 5),
+		new SymbolEntry("═", "Line Double", "line divider", 5),
+		new SymbolEntry("─", "Line", "line divider", 5)
 	);
 
 	private static final LinkedList<String> FAVORITES = new LinkedList<>(List.of(
-		"❤", "★", "✔", "✖", "⚔", "⛏", "☺", "⚡", "♛", "♫", "☀", "✦"
+		"❤", "★", "✔", "✖", "⚔", "⛏", "☺", "⚡", "♛", "♫", "☀", "✦", "➤", "☠", "✿", "♥"
 	));
 
 	public static final class GifItem {
@@ -281,8 +404,9 @@ public final class ChatBoxPlus {
 			: "https://giphy.com/search/" + enc(q.replace(' ', '-'));
 		String html = fetchHtml(pageUrl);
 		if (html == null) return;
+		html = html.replace("\\/", "/").replace("\\u002F", "/").replace("\\u002f", "/");
 		Matcher m = GIPHY_FALLBACK.matcher(html);
-		while (m.find() && out.size() < 24) {
+		while (m.find() && out.size() < 36) {
 			String id = m.group(1);
 			String full = "https://media.giphy.com/media/" + id + "/giphy.gif";
 			if (!seen.add(full)) continue;
